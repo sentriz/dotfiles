@@ -42,9 +42,9 @@ files="$(for dir in \
     [[ "$dir" == "$XDG_DOWNLOAD_DIR" ]] && age=(-mmin -15)
 
     find "$dir" -maxdepth 1 -type f -size +0 "${age[@]}" ! -name '*.part' ! -name '*.crdownload' -printf '%T@\t%p\n' 2>/dev/null | sort -rn | head -1
-done |
-    sort -rn |
-    while IFS=$'\t' read -r mtime file; do
+done \
+    | sort -rn \
+    | while IFS=$'\t' read -r mtime file; do
         [[ "$file" == "$path" ]] && continue
         printf '%d\t%s\t%s\n' "${mtime%.*}" "$(file --mime-type -b "$file")" "$file"
     done)"
