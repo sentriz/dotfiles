@@ -66,7 +66,7 @@ rw "$PROJECTS_DIR" "${extra_dirs[@]}" "${XDG_DOWNLOAD_DIR-}"
 
 # pi
 rw "$XDG_CONFIG_HOME/pi" "$XDG_CONFIG_HOME/pi/agent"/sessions{,-archive}
-keep "$XDG_CACHE_HOME/pi" "$XDG_RUNTIME_DIR/pi"
+keep "$XDG_CACHE_HOME/pi" "$XDG_STATE_HOME/pi" "$XDG_RUNTIME_DIR/pi"
 env_args+=(--setenv PI_CODING_AGENT_DIR "$XDG_CONFIG_HOME/pi/agent" --setenv PI_OFFLINE 1)
 keep "$XDG_CACHE_HOME/jiti"
 redirect "$XDG_CACHE_HOME/jiti" /tmp/jiti

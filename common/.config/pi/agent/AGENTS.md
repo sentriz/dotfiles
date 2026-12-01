@@ -47,6 +47,7 @@
 - When scope narrows (fewer kinds, one caller, an option removed), collapse what served the wider version: getters, generic forms, wrappers, and stored derived state.
 - Only use codemode to batch independent calls or filter large output. For a single command, call bash directly - wrapping it in codemode just hides the command.
 - Do arithmetic with a tool (`python3`, `bc`), never in your head.
+- When you hit friction with the harness, tools, or environment (a fumbled tool call, a wrong assumption about the sandbox, time wasted exploring), append one line to `$XDG_STATE_HOME/pi/annoyances.md` with `>>` - never overwrite or edit it. Knowledge about a project or machine goes in its docs instead (see Docs). Check whether anything qualifies before finishing a task. Be brief, skip trivial stuff, and never include secrets. Format: `- [YYYY-MM-DD] [cwd] [tool|env|harness] what happened → what would have helped`
 
 # Docs
 
