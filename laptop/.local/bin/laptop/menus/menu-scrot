@@ -11,6 +11,7 @@ main() {
             date="$(date '+%Y%m%d_%H%M%S')"
             dir="${date::6}"
             filename="${SCREENSHOTS_DIR}/$dir/$date.png"
+            mkdir -p "${SCREENSHOTS_DIR}/$dir"
 
             {
                 area_out="$(area "$arg")"
