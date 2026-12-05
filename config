@@ -48,7 +48,7 @@ walk() {
     printf 'dir %s\n' "${rel#/}"
 
     find "$dir" -mindepth 1 -maxdepth 1 -not -name "$NOLINK_MARKER" | while IFS= read -r entry; do
-        if [[ -d $entry ]] && find "$entry" -name "$NOLINK_MARKER" -type f -print -quit | grep -q .; then
+        if [[ -d $entry && -n $(find "$entry" -name "$NOLINK_MARKER" -type f -print -quit) ]]; then
             walk "$root" "$entry"
         else
             printf 'link %s\n' "${entry#"$root"/}"
